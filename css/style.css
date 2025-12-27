@@ -1,0 +1,461 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+
+:root {
+    --color-primario: #2c3e50;
+    --color-secundario: #e74c3c;
+    --color-blanco: #ffffff;
+    --color-negro: #1a1a1a;
+    --color-gris-claro: #ecf0f1;
+    --color-texto-gris: #bdc3c7;
+    --color-fondo: #f9f9f9;
+    --fuente-principal: 'Google Sans', sans-serif;
+}
+
+* {
+    box-sizing: border-box; /* El padding no aumenta el tamaño total de la caja */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--color-fondo);
+    color: var(--color-primario);
+    line-height: 1.6;
+}
+
+/* --- HEADER --- */
+.header {
+    background-color: transparent;
+    padding: 20px 40px;
+    display: flex;   /* Activa Flexbox para alinear logo y menú */
+    align-items: center;/* Centra verticalmente los elementos hijos */
+    position: fixed; /* Pega el nav a la pantalla */
+    width: 100%;
+    top: 0;   /* Lo fija al borde superior */
+    left: 0; /* Lo fija al borde izquierdo */
+    z-index: 1000; /*Hace que flote encima de todo lo demás */
+    transition: all 0.4s ease;
+}
+
+.header.scrolled {
+    background-color: rgba(44, 62, 80, 0.95);
+    padding: 10px 40px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.container-marca {
+    display: flex;  /* Alinea el icono al lado del texto */
+    align-items: center;
+    gap: 15px; /* Espacio hueco entre icono y texto (no margins o paddings) */
+}
+
+.logo-icono {
+    height: 50px;
+    width: auto;
+    transition: height 0.4s ease; /* Cambio de tamaño al hacer scroll, vinculado al script */
+}
+
+.header.scrolled .logo-icono {
+    height: 40px;
+}
+
+.texto-marca {
+    display: flex;/* Flex vertical para título y subtítulo, lo vertical lo maneja en "flex-direction" */
+    flex-direction: column; /* Apila los elementos uno sobre otro */
+    line-height: 1.1;
+}
+
+.texto-marca h1 {
+    color: var(--color-blanco);
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.subtitulo {
+    color: var(--color-texto-gris);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.menu-principal {
+    margin: 0 auto; /* Truco de centrar el bloque */
+}
+
+.menu-principal ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; /* Convierte la lista vertical en horizontal */
+    gap: 25px; /* Espacio igual entre enlaces del menú */
+}
+
+.menu-principal a {
+    text-decoration: none;
+    color: var(--color-blanco);
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.menu-principal a:hover {
+    color: var(--color-secundario);
+}
+
+.btn-reserva {
+    background-color: var(--color-secundario);
+    color: var(--color-blanco);
+    padding: 10px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: transform 0.2s, background-color 0.3s; /* Transición suave para transform y color */
+    white-space: nowrap; /* Prohíbe que el texto se parta en dos líneas */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.btn-reserva:hover {
+    background-color: #c0392b;
+    transform: translateY(-3px); /* Mueve el elemento 3px hacia arriba */
+}
+
+/* --- HERO --- */
+.hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../img/hero.png'); 
+    background-size: cover; /* Escala la imagen para llenar todo sin deformarse */
+    background-position: center; /* Centra la imagen de fondo */
+    height: 100vh;  /* Fuerza altura del 100% de la ventana visible */
+    width: 100%;
+    display: flex; /* Flex para centrar el contenido (h1, p, btn) */
+    flex-direction: column;/* Apila el contenido verticalmente */
+    justify-content: center;  /* Centra verticalmente */
+    align-items: center;       /* Centra horizontalmente */
+    text-align: center;
+    color: var(--color-blanco);
+    padding-top: 0;
+}
+
+.hero h1 {
+    font-size: 6rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;  /* Espacio entre letras */
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    text-shadow: 0 3px 6px rgba(0,0,0,0.5);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    max-width: 600px;
+    margin-bottom: 50px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.btn-hero, .btn-enviar {
+    background-color: var(--color-secundario);
+    color: var(--color-blanco);
+    border: 2px solid var(--color-secundario);
+    cursor: pointer;
+    display: inline-block;  /* Permite dejar espacios en la misma linea horizontal del boton, y permite dejar dar CSS al propio btn . */
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+button:hover, .btn-hero:hover, .btn-enviar:hover {
+    background-color: transparent;
+    color: var(--color-secundario);
+}
+
+.container {
+    max-width: 65%; /* Ancho máximo para que no se estire infinito */
+    margin: 0 auto; /* Centra el contenedor en la página */
+    padding: 60px 20px;
+}
+
+h2 {
+    color: var(--color-primario);
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    font-weight: 800;
+    text-transform: uppercase;
+    width: 100%;
+}
+
+/* --- SERVICIOS --- */
+.container-cards-servicios {
+    display: flex; /* Alinea las cartas una al lado de otra */
+    flex-wrap: wrap; /* Si no caben, bajan a la siguiente línea */
+    gap: 20px;  /* Espacio igual entre las cartas */
+    justify-content: center;
+    align-items: stretch; /*Hace que todas las cartas tengan igual de altura independiente del texto que exista*/
+}
+
+.container-cards-servicios h2 {
+    flex-basis: 100%; /* Fuerza al título a ocupar todo el ancho. "Es una forma nativa de uso de Flex, es una mejor preactica que usar "width: 100%". Solo se usa cuando ya has usado flex en el contenedor padre*/
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.card-servicio {
+    background: var(--color-blanco);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    flex: 1;    /*ocupar el espacio disponible equitativamente. Primero analiza cuantas cartas hay y luego ocupa el espacio dependiendo de la cantidad de cartas */
+    min-width: 280px; /* Ancho mínimo antes de que flex-wrap lo baje de línea */
+    max-width: 350px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.card-servicio:hover {
+    transform: translateY(-5px);
+}
+
+.card-servicio i {
+    font-size: 3.2rem;
+    color: var(--color-secundario);
+    margin-bottom: 30px;
+    display: block; /* Comportamiento de bloque para respetar ls márgenes */
+    transition: transform 0.3s ease;
+}
+
+.card-servicio:hover i {
+    transform: scale(1.1); /* Aumenta el tamaño un 10% */
+}
+
+/* --- PRODUCTOS --- */
+.container-img-productos {
+    display: grid; /* convierte el contenedor en una cuadrícula */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    /*repite el patrón de columnas tantas veces como quepan automáticamente (auto-fit) en la pantalla, respetando que cada una mida al menos 280px*/ 
+    /*"Si sobra espacio en la fila, estírate. 1fr significa '1 fracción del espacio libre'. Si hay 3 cartas, se reparten el espacio sobrante en partes iguales*/
+    gap: 30px;  /* Espacio igual entre cartas */
+}
+
+.card-producto {
+    background: var(--color-blanco);
+    border-radius: 10px;
+    overflow: hidden; /* Recorta la imagen si se sale de los bordes redondos */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s;
+    padding-bottom: 20px;
+}
+
+.card-producto:hover {
+    transform: scale(1.02);
+}
+
+.card-producto img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover; /* Recorta la imagen para llenar el espacio sin deformarse */
+}
+
+.card-producto h3 {
+    margin: 15px 0 5px;
+}
+
+.card-producto .precio {
+    color: var(--color-secundario);
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+/* --- NOSOTROS --- */
+.container-nosotros {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.nosotros-izq, .nosotros-der {
+    flex: 1; /* Ambas partes ocupan el mismo ancho (50% cada una) */
+}
+
+.nosotros-izq img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 10px 10px 0px var(--color-secundario);
+}
+
+/* --- CONTACTO --- */
+.container-contacto {
+    width: 100%;
+}
+
+.contacto-wrapper {
+    display: grid; /* Grid para dividir formulario y mapa */
+    grid-template-columns: 1fr 1fr; /* Dos columnas de igual tamaño (1 fracción c/u) */
+    gap: 40px;
+    background-color: var(--color-blanco);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    align-items: stretch; /* Estira columnas para que tengan la misma altura */
+}
+
+.form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block; /* Ocupa toda la línea para estar encima del input */
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--color-primario);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    background-color: #fafafa;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    background-color: var(--color-blanco);
+}
+
+.btn-enviar {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.mapa {
+    width: 100%;
+    height: 100%;
+    min-height: 450px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+.mapa iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+/* --- FOOTER --- */
+.footer {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    padding: 60px 0 20px;
+}
+
+.container-footer {
+    max-width: 80%;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: row; /* Alinea las columnas horizontalmente */
+    flex-wrap: nowrap; /* Prohíbe que las columnas bajen de línea (escritorio) */
+    justify-content: space-between; /* Reparte el espacio sobrante entre columnas */
+    align-items: flex-start; 
+    gap: 20px;
+}
+
+.footer-column {
+    flex: 1; /* Todas las columnas intentan medir lo mismo */
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.footer-column h3, .footer-column h4 {
+    color: var(--color-blanco);
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    white-space: nowrap; /* Evita que títulos cortos se partan si se achica */
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column a { 
+    color: #bdc3c7;
+    text-decoration: none;
+    display: block;
+}
+
+.footer-column a:hover {
+    color: var(--color-secundario);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    margin-top: 40px;
+    font-size: 0.9rem;
+    color: #bdc3c7;
+}
+
+.footer-bottom a {
+    color: var(--color-blanco);
+    text-decoration: none;
+}
+
+/* --- BANNER --- */
+.banner-promo {
+    width: 100%;
+    height: 250px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../img/banner.png');
+    background-size: cover; /* Escala la imagen para llenar todo sin deformarse */
+    background-position: center; /* Centra la imagen de fondo */
+    background-attachment: fixed; /* La imagen se queda quieta s */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 0;
+}
+
+.banner-promo h2 {
+    color: var(--color-blanco);
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin: 0;
+}
+
