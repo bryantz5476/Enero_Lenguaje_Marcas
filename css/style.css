@@ -12,7 +12,7 @@
 }
 
 * {
-    box-sizing: border-box; /* El padding no aumenta el tamaño total de la caja */
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
@@ -47,7 +47,7 @@ body {
 .container-marca {
     display: flex;  /* Alinea el icono al lado del texto */
     align-items: center;
-    gap: 15px; /* Espacio hueco entre icono y texto (no margins o paddings) */
+    gap: 15px; /* Espacio hueco entre icono y texto  */
 }
 
 .logo-icono {
@@ -135,9 +135,9 @@ body {
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../img/hero.png'); 
     background-size: cover; /* Escala la imagen para llenar todo sin deformarse */
     background-position: center; /* Centra la imagen de fondo */
-    height: 100vh;  /* Fuerza altura del 100% de la ventana visible */
+    height: 100vh;  /* Fuerza altura del 100% de la ventana*/
     width: 100%;
-    display: flex; /* Flex para centrar el contenido (h1, p, btn) */
+    display: flex; /* Flex para centrar el contenido  */
     flex-direction: column;/* Apila el contenido verticalmente */
     justify-content: center;  /* Centra verticalmente */
     align-items: center;       /* Centra horizontalmente */
@@ -182,8 +182,8 @@ button:hover, .btn-hero:hover, .btn-enviar:hover {
 }
 
 .container {
-    max-width: 65%; /* Ancho máximo para que no se estire infinito */
-    margin: 0 auto; /* Centra el contenedor en la página */
+    max-width: 65%; 
+    margin: 0 auto; 
     padding: 60px 20px;
 }
 
@@ -237,7 +237,7 @@ h2 {
 }
 
 .card-servicio:hover i {
-    transform: scale(1.1); /* Aumenta el tamaño un 10% */
+    transform: scale(1.1); /* Aumenta el tamaño */
 }
 
 /* --- PRODUCTOS --- */
